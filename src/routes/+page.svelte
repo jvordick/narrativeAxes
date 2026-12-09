@@ -2,7 +2,6 @@
     import Background from '#lib/Background.svelte'
     import Images from '#lib/Images.svelte';
 	import Grid from '../lib/Grid.svelte';
-    // import Explanation from '../lib/Explanation.svelte';
 
     const images = [
         {fileName: 'images/after_storm_wapo.png' , left: '80', top: '65', title: 'After the Storm', category: 'multimedia investigation', link: 'https://www.washingtonpost.com/pr/wp/2015/04/27/independent-lens-and-the-washington-post-launch-first-joint-online-distribution-venture-after-the-storm/'},
@@ -70,7 +69,6 @@
         <Background/>
         <Images {images}/>
         <Grid {images}/>
-        <!-- <Explanation /> -->
     </div>
     <div class="g-explanation-container">
         <div class="g-explanation-text">
