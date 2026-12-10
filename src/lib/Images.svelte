@@ -82,15 +82,20 @@
         <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
         <div 
             class="g-img-container"
+            style="left:{left}%; top:{top}%"
             class:hovered={(hovered) && img.category == (images.find(d => d.fileName == hovered)?.category)}
             class:notHovered={(gridState.open == true) || ((hovered) && (images.find(d => d.fileName == hovered)?.category != img.category))}
             onmouseover={() => hovered = img.fileName}
             onmouseleave={() => hovered = ''}
         >
+        <!-- {#if hovered == img.fileName}
+            <div class="g-hovered-info">
+                {img.title} 
+            </div>
+        {/if} -->
             <img 
                 src={img.fileName} 
                 alt={img.title} 
-                style="left:{left}%; top:{top}%"
             />
         </div>
     {/each}
@@ -125,34 +130,55 @@
         height: 85%;
     }
 
-    .g-img-container img {
+    .g-img-container {
         position: absolute;
-        width: 200px;
+        width: 190px;
         height: auto;
         transform: translate(-50%, -50%);
-        transition: filter 0.2s ease-out;
-        cursor: pointer;
+        /* transition: filter 0.5s ease; */
+    }
+
+    .g-img-container img {
+        width: 100%;
+        height: auto;
+        /* cursor: ; */
         border: solid rgb(158, 158, 8) 2px;
+        box-sizing: border-box;
         /* filter: brightness(0.9); */
         @media (max-width: 600px) {
             width: 110px;
         }
     }
 
-    .g-img-container.hovered img {
+    .g-img-container.hovered {
         z-index: 50;
         filter: brightness(1);
     }
 
-    .g-img-container:hover img {
-        transform: scale(1.3) translate(-30%, -30%);
+    .g-img-container:hover {
+        transform: scale(1.6) translate(-30%, -30%);
         z-index: 55;
     }
 
-    .g-img-container.notHovered img {
+    .g-img-container.notHovered {
         filter: saturate(0) opacity(0.9) brightness(0.2) ;
         mix-blend-mode: screen;
     }
+
+    /* .g-hovered-info {
+        position: absolute;
+        width: 100%;
+        left: 0px;
+        top: 0px;
+        padding: 3px;
+        box-sizing: border-box;
+        background-color: rgb(158, 158, 8);
+        transform: translate(0%, -100%);
+        border: solid rgb(158, 158, 8) 2px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        font-size: 13px;
+        cursor: pointer;
+    } */
 
     .g-svg {
         position: absolute;
@@ -162,13 +188,13 @@
         height: 100%;
     }
 
-    .g-svg-categories {
+    /* .g-svg-categories {
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
         height: 100%;
-    }
+    } */
 
     .g-contour {
         stroke-linecap: round;
@@ -179,13 +205,13 @@
         mix-blend-mode: multiply;
     }
 
-    .g-contour-category {
+    /* .g-contour-category {
         stroke-linecap: round;
         stroke-linejoin: round;
         stroke: #dddddd07;
         stroke-width: 0.5; 
         fill: none;
-    }
+    } */
 
     .g-category-label {
         position: absolute;
@@ -200,6 +226,8 @@
         border-radius: 0.5em;
         border: solid black 1px;
         z-index: 55;
+        opacity: 1;
+        /* transition: opacity 0.2s ease; */
         @media (max-width: 600px) {
             font-size: 13px;
             padding: 3px 5px 3px 5px;
@@ -207,7 +235,7 @@
     }
 
     .g-category-label.notHovered {
-        visibility: hidden;
+        opacity: 0;
     }
 
     .g-category-label:hover {

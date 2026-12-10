@@ -22,6 +22,8 @@
                                 alt={img.title} 
                             />
                             <a href="{img.link}">{img.title}</a>
+                            <br/>
+                            <span>{img.publication} | {img.date}</span>
                         </div>
                     {/each}
                 </div>
@@ -114,6 +116,12 @@
 
     .g-image-container a {
         color: black;
+        font-weight: bold;
+    }
+
+    .g-image-container span {
+        color: #ccc;
+        font-size: 13px;
     }
 
 </style>

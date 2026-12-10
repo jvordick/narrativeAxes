@@ -26,6 +26,7 @@
     <div class="g-middle bottom">narrative <br/><span>{explanations.narrative}</span></div>
 
     <div class="g-credit">created by<br/>jillian vordick</div>
+    <div class="g-interaction-text">click on a category to explore selected works. hover over an image to learn more.</div>
 
 <style>
 
@@ -56,9 +57,19 @@
         position: absolute; 
         bottom: 5px; 
         left: 5px; 
-        color: white;  
+        color: rgba(255, 255, 255, 0.586);
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; 
         font-size: 11px;
+    }
+
+    .g-interaction-text {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        color: rgba(255, 255, 255, 0.586);
+        font-size: 11px;
+        width: 130px;
     }
 
     .g-vertical-line {
