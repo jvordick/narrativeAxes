@@ -7,7 +7,9 @@
 
     const map  = {
         video: 'deepskyblue',
-        audio: 'orange'
+        audio: 'orange',
+        interactive: 'hotpink',
+        dataviz: 'yellowgreen'
     }
 
 </script>
