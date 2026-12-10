@@ -25,7 +25,7 @@
         // @ts-ignore
         .y(d => (d.y))
         .size([100, 100])
-        .bandwidth(15)
+        .bandwidth(17)
         .thresholds(30)
         (imgMap));
 
@@ -58,13 +58,13 @@
 
 </script>
 
-<div class="g-images-container">
+<svg class="g-svg" viewBox="0 0 100 100">
+    {#each contours as contour}
+        <path d={geoPath()(contour)} class="g-contour"></path>
+    {/each}
+</svg>
 
-    <svg class="g-svg" viewBox="0 0 100 100">
-        {#each contours as contour}
-            <path d={geoPath()(contour)} class="g-contour"></path>
-        {/each}
-    </svg>
+<div class="g-images-container">
 
     <!-- <svg class="g-svg-categories" viewBox="0 0 100 100">
         {#each categoryMap as category}
@@ -173,8 +173,8 @@
     .g-contour {
         stroke-linecap: round;
         stroke-linejoin: round;
-        stroke: #dddddd21;
-        stroke-width: 0.5; 
+        stroke: #dddddd36;
+        stroke-width: 0.2; 
         fill: none;
         mix-blend-mode: multiply;
     }
