@@ -59,7 +59,6 @@
         {fileName: 'images/nine_rounds_second_nyt.png' , left: '80', top: '67', title: 'Nine Rounds a Second: How the Las Vegas Gunman Outfitted a Rifle to Fire Faster', category: 'multimedia investigation', link: 'https://www.nytimes.com/interactive/2017/10/02/us/vegas-guns.html'},
     ]
 
-    import { fly } from 'svelte/transition';
     let open = $state(true);
 
 </script>
