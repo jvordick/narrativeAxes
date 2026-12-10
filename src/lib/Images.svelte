@@ -55,8 +55,6 @@
         (createCategoryMap(category))
     }
 
-    // $inspect(contoursByCategory('game'))
-
 
 </script>
 
