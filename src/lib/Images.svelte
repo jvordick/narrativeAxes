@@ -130,7 +130,7 @@
         width: 200px;
         height: auto;
         transform: translate(-50%, -50%);
-        transition: filter 0.2s ease;
+        transition: filter 0.2s ease-out;
         cursor: pointer;
         border: solid rgb(158, 158, 8) 2px;
         /* filter: brightness(0.9); */
@@ -150,7 +150,7 @@
     }
 
     .g-img-container.notHovered img {
-        filter: brightness(0.4) saturate(0) opacity(0.9);
+        filter: saturate(0) opacity(0.9) brightness(0.2) ;
         mix-blend-mode: screen;
     }
 
