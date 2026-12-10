@@ -4,20 +4,19 @@
     import { contourDensity } from 'd3-contour'
     import { geoPath } from 'd3-geo'
     import { mean } from 'd3-array'
-
     import { gridState } from '../state.svelte';
-    const {images} = $props();
+    const {rows} = $props();
 
     let hovered = $state('');
 
-    const imgMap = $derived(images.map(d => {
+    const imgMap = $derived(rows.map(d => {
         return {
             x: Number(d.left),
             y: Number(d.top)
         }
     }));
 
-    const categoryMap = $derived(images.map(d => d.category))
+    const categoryMap = $derived(rows.map(d => d.category))
 
     const contours = $derived(contourDensity()
         // @ts-ignore
@@ -31,13 +30,13 @@
 
     
     const centerPoint = (category) => {
-        const avgLefts = mean(images.filter(d => d.category == category).map(d => Number(d.left)))
-        const avgTops = mean(images.filter(d => d.category == category).map(d => Number(d.top)))
+        const avgLefts = mean(rows.filter(d => d.category == category).map(d => Number(d.left)))
+        const avgTops = mean(rows.filter(d => d.category == category).map(d => Number(d.top)))
         return [avgLefts, avgTops]
     }
 
     const createCategoryMap = (category) => {
-        return images.filter(d => d.category == category).map(d => {
+        return rows.filter(d => d.category == category).map(d => {
             return {
                 x: Number(d.left),
                 y: Number(d.top)
@@ -74,7 +73,7 @@
         {/each}
     </svg> -->
 
-    {#each images as img}
+    {#each rows as img}
     {@const left = img.left}
     {@const top = img.top}
         <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -83,8 +82,8 @@
         <div 
             class="g-img-container"
             style="left:{left}%; top:{top}%"
-            class:hovered={(hovered) && img.category == (images.find(d => d.fileName == hovered)?.category)}
-            class:notHovered={(gridState.open == true) || ((hovered) && (images.find(d => d.fileName == hovered)?.category != img.category))}
+            class:hovered={(hovered) && img.category == (rows.find(d => d.fileName == hovered)?.category)}
+            class:notHovered={(gridState.open == true) || ((hovered) && (rows.find(d => d.fileName == hovered)?.category != img.category))}
             onmouseover={() => hovered = img.fileName}
             onmouseleave={() => hovered = ''}
         >
@@ -109,8 +108,8 @@
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <div class="g-category-label" 
             style="left:{left}%; top:{top}%" 
-            class:notHovered={gridState.open == true || ((hovered) && (images.find(d => d.fileName == hovered)?.category != category))}
-            onmouseover={() => hovered = (images.find(d => d.category == category)?.fileName)}
+            class:notHovered={gridState.open == true || ((hovered) && (rows.find(d => d.fileName == hovered)?.category != category))}
+            onmouseover={() => hovered = (rows.find(d => d.category == category)?.fileName)}
             onmouseleave={() => hovered = ''}
             onclick={() => {gridState.open = !gridState.open; gridState.category = category}}
         >

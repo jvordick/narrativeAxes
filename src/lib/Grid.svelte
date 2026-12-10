@@ -3,7 +3,12 @@
 
     import { gridState } from "../state.svelte";
     import { fly } from 'svelte/transition';
-    const {images} = $props();
+    const {rows} = $props();
+
+    const map  = {
+        video: 'deepskyblue',
+        audio: 'orange'
+    }
 
 </script>
 
@@ -15,7 +20,7 @@
             </div>
             <div class="g-scroll-container">
                 <div class="g-grid">
-                    {#each images.filter(d => d.category == gridState.category) as img}
+                    {#each rows.filter(d => d.category == gridState.category) as img}
                         <div class="g-image-container">
                             <img 
                                 src={img.fileName} 
@@ -23,7 +28,14 @@
                             />
                             <a href="{img.link}">{img.title}</a>
                             <br/>
-                            <span>{img.publication} | {img.date}</span>
+                            <div class="g-subtitle">
+                                <span class="g-credit-text">{img.publication} | {img.date}</span>
+                                {#each img.tags.split(',') as tag}
+                                    {#if tag != ''}
+                                        <span class="g-tag" style="background-color:{map[tag.replaceAll(' ', '')] ?? '#ccc'}">{tag}</span>
+                                    {/if}
+                                {/each}
+                            </div>
                         </div>
                     {/each}
                 </div>
@@ -119,9 +131,23 @@
         font-weight: bold;
     }
 
-    .g-image-container span {
+    .g-credit-text {
         color: #ccc;
         font-size: 13px;
+    }
+
+    .g-tag {
+        color: white;
+        font-size: 13px;
+        padding-left: 5px; padding-right: 5px; padding-top: 1px; padding-bottom: 1px;
+        border-radius: 0.75em;
+        margin-left: 3px;
+        border: solid black 1px;
+    }
+
+    .g-subtitle {
+        margin-top: 5px;
+        margin-bottom: 5px;
     }
 
 </style>
