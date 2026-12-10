@@ -26,17 +26,6 @@ jobs:
         run: |
           npm run build
 
-      - name: Debug build output
-        run: |
-          echo "--- scripts ---"
-          node -e "const p=require('./package.json');console.log(p.scripts,p.devDependencies)"
-          echo "--- root ---"
-          ls -la
-          echo "--- candidate output dirs ---"
-          ls -d build dist out .svelte-kit/output 2>&1 || true
-          echo "--- config ---"
-          cat svelte.config.js vite.config.* astro.config.* 2>/dev/null || true
-
       - name: Upload Artifacts
         uses: actions/upload-pages-artifact@v3
         with:
