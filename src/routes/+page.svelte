@@ -95,7 +95,7 @@
             <br/><br/>
             <div class="g-header">On defining my own work</div>
             <br/><br/>
-            Even though I have an overflowing portfolio of personal projects, I still often find myself explaining what kind of work I want to make by referencing other published work. Or, when that doesn't work, a smattering of adjectives including <span style:color="deepskyblue">immersive,</span> <span style:color="mediumpurple">experiential,</span> <span style:color="hotpink">experimental,</span> <span style:color="yellowgreen">multimedia,</span> etc.
+            Even though I have an overflowing portfolio of personal projects, I still often find myself explaining what kind of work I want to make by referencing other published work. Or, when that doesn't work, a smattering of adjectives including <span style:color="deepskyblue">experimental,</span> <span style:color="mediumpurple">immersive,</span> <span style:color="hotpink">experiential,</span> <span style:color="yellowgreen">data-driven,</span> etc.
             <br/><br/>
             But really, I think the best way to explain what I want to do is just to show it. For me (right now), it's the bottom right corner here.
             <br/><br/>
