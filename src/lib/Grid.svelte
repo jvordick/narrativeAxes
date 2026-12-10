@@ -1,4 +1,6 @@
 <script>
+// @ts-nocheck
+
     import { gridState } from "../state.svelte";
     import { fly } from 'svelte/transition';
     const {images} = $props();

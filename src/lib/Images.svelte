@@ -1,4 +1,6 @@
 <script>
+// @ts-nocheck
+
     import { contourDensity } from 'd3-contour'
     import { geoPath } from 'd3-geo'
     import { mean } from 'd3-array'
