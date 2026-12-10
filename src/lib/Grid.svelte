@@ -9,7 +9,8 @@
         video: 'deepskyblue',
         audio: 'orange',
         interactive: 'hotpink',
-        dataviz: 'yellowgreen'
+        dataviz: 'yellowgreen',
+        illustration: 'mediumpurple'
     }
 
 </script>
@@ -145,11 +146,13 @@
         border-radius: 0.75em;
         margin-left: 3px;
         border: solid black 1px;
+        white-space: nowrap;
     }
 
     .g-subtitle {
         margin-top: 5px;
         margin-bottom: 5px;
+        line-height: 1.5;
     }
 
 </style>
