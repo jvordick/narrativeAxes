@@ -2,12 +2,14 @@
     import { explanationState } from '../state.svelte';
     import { fly } from 'svelte/transition';
 
+    let topperHeight = $state(0);
+
 </script>
 
 {#if explanationState.open}
 <div class="g-explanation-container" transition:fly={{duration: 1000, y:1000, x:0, opacity: 1}}>
     <!-- <div class="g-explanation-text"> -->
-        <div class="g-title">
+        <div class="g-title" bind:clientHeight={topperHeight}>
             <div class="g-open">
                 close
                 <button onclick={() => explanationState.open = !explanationState.open}>x</button>
@@ -15,7 +17,7 @@
             Last year, I became obsessed with two ideas: archiving, and defining my own work.
         </div>
 
-        <div class="g-scrollable">
+        <div class="g-scrollable" style="height:calc(100% - {topperHeight}px - 5px)">
             <div class="g-header">On archiving</div>
             <br/><br/>
             I used to keep a list in my notes app of projects that inspired me. The list has also lived in a sticky note on my computer and in various google docs, but never somewhere that I could systematically add to. 
@@ -86,10 +88,10 @@
     }
 
     .g-scrollable {
-        height: calc(100% - 75px);
+        /* height: calc(100% - 75px); */
         overflow-y: scroll;
         overflow-x: hidden;
-        padding: 5px;
+        padding: 0px 5px 5px 5px;
     }
 
     .g-header {

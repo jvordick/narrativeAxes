@@ -7,21 +7,12 @@
         informative: 'works where the primary goal is communicating a clear thread of information, aided by multimedia elements',
     }
 
-    const deselect = () => {
-        if (visibility.on) {
-            visibility.on = false;
-            visibility.category = ''
-        }
-    }
-
 </script>
 
     <div class="g-green"></div>
     <div class="g-yellow"></div>
     <div class="g-pink"></div>
-    <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div class="g-blue" onclick={() => {deselect(); console.log('click')}}></div>
+    <div class="g-blue"></div>
     <div class="g-center"></div>
 
     {#each Array(500) as _, i}

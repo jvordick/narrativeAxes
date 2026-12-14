@@ -209,7 +209,7 @@
     .g-contour {
         stroke-linecap: round;
         stroke-linejoin: round;
-        stroke: #dddddd36;
+        stroke: #f4f4f435;
         stroke-width: 0.2; 
         fill: none;
         mix-blend-mode: multiply;
