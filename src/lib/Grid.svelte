@@ -1,27 +1,35 @@
 <script>
 // @ts-nocheck
 
-    import { gridState } from "../state.svelte";
+    import { gridState, visibility } from "../state.svelte";
     import { fly } from 'svelte/transition';
-    const {rows} = $props();
+    const { rows, map } = $props();
 
-    const map  = {
-        video: 'deepskyblue',
-        audio: 'orange',
-        interactive: 'hotpink',
-        dataviz: 'yellowgreen',
-        illustration: 'mediumpurple'
+    const descriptions = {
+        'multimedia investigation': 'These pieces incorporate a wide range of media (literally multi-media) to tell a strong, often linear story. They tend to make use of temporal qualities, such as through video and audio elements, to reinforce an experience.',
+        'dashboard': 'These pieces are data-rich and allow readers to access whatever information is most relevant to them. Dashboards are often used to report on entities within a certain category, such as schools in XYZ district or businesses registered as XYZ.',
+        'one big chart': 'These pieces are literally one big chart. They are light on written text, and the minimal text that is included is often within the chart itself. They are not scrolly, but rather are static and simply extend longer than the height of the browser. They are sometimes zoomable.',
+        'charticle': 'These pieces are more traditional journalistic articles with the inclusion of lots of charts. The charts (or other visuals) emphasize key points also expressed in the text and do not always make up the core narrative material.',
+        'scrolly': 'These pieces are step-wise articles broken down into smaller bits separated by the scroll action. This form is often used for complex charts and diagrams that need to be slowly introduced to the reader. The form can also be used to emphasize scale differences, change over time, and other comparisons.',
+        'explore for yourself': 'These pieces allow readers to explore raw data. They are less structured than a dashboard and usually take a full-page, immersive visual form. Though they can tell a story, the freeform exploration allowed by their lack of structure also means that each reader will likely derive a different takeaway.',
+        'game': 'These pieces gamify data-driven reporting and allow readers to experience decision-making that often mimics real challenges. Some are more open-ended than others, and some are more narrative than others. Games have a ton of room for future experimentation, although they require significant buy-in from readers and should be reserved for topics that will garner appropriate attention.',
+        'where do you fit in?': 'These pieces offer personalizable visuals and takeaways for readers depending on input characteristics, such as age, income, place of residence, etc. These pieces often contain larger narratives and then reserve space to allow the reader to understand their place within the broader story.'
     }
+
+    let topperHeight = $state(0);
 
 </script>
 
     {#if gridState.open}
         <div class="g-grid-wrapper" id="g-grid" transition:fly={{duration: 1000, y:1000, x:0, opacity: 1}}>
+        <div bind:clientHeight={topperHeight}>
             <div class="g-title">
                 {gridState.category}
-                <button class="g-button" onclick={() => {gridState.open = false; gridState.category = ''}}>X</button>
+                <button class="g-button" onclick={() => {gridState.open = false; gridState.category = ''; visibility.on = false; visibility.category = ''}}>X</button>
             </div>
-            <div class="g-scroll-container">
+            <div class="g-description">{descriptions[gridState.category]}</div>
+        </div>
+            <div class="g-scroll-container" style="height: calc(100% - {topperHeight}px);">
                 <div class="g-grid">
                     {#each rows.filter(d => d.category == gridState.category) as img}
                         <div class="g-image-container">
@@ -101,10 +109,16 @@
         background-color: yellow;
     }
 
+    .g-description {
+        padding: 5px;
+        font-size: 13px;
+        color: #a1a1a1;
+        border-bottom: solid black 1px;
+    }
+
     .g-scroll-container {
         position: relative;
         overflow-y: scroll;
-        height: calc(100% - 50px);
     }
 
     .g-grid {
@@ -135,7 +149,7 @@
     }
 
     .g-credit-text {
-        color: #ccc;
+        color: #a1a1a1;
         font-size: 13px;
     }
 

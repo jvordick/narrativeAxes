@@ -1,0 +1,133 @@
+<script>
+    import { explanationState } from '../state.svelte';
+    import { fly } from 'svelte/transition';
+
+</script>
+
+{#if explanationState.open}
+<div class="g-explanation-container" transition:fly={{duration: 1000, y:1000, x:0, opacity: 1}}>
+    <!-- <div class="g-explanation-text"> -->
+        <div class="g-title">
+            <div class="g-open">
+                close
+                <button onclick={() => explanationState.open = !explanationState.open}>x</button>
+            </div>
+            Last year, I became obsessed with two ideas: archiving, and defining my own work.
+        </div>
+
+        <div class="g-scrollable">
+            <div class="g-header">On archiving</div>
+            <br/><br/>
+            I used to keep a list in my notes app of projects that inspired me. The list has also lived in a sticky note on my computer and in various google docs, but never somewhere that I could systematically add to. 
+            <br/><br/>
+            After experiencing and making regular use of the internal graphics archives during my time at The New York Times, I realized there would be significant value to formalizing my list. 
+            At The Times, graphics are archived by graphic type, allowing for easy navigation when searching for a reference. 
+            <br/><br/>
+            While this is undoubtedly valuable, I had a different idea in mind. Last spring I was exploring various ideas for my masters thesis at Carnegie Mellon. 
+            One of those ideas was to formulate a new paradigm for understanding journalistic graphics based on the form, rather than the content. I made a sketch of what this could look like (pictured below) and moved on with my semester.
+            But the idea has stuck with me for the better part of a year now.
+            <br/><br/>
+            <img src="images/territoryMapfull.png" alt="My original map."/>
+            <br/><br/>
+            This is my attempt at bringing that idea to life.
+            <br/><br/>
+            <div class="g-header">On defining my own work</div>
+            <br/><br/>
+            Even though I have an overflowing portfolio of personal projects, I still often find myself explaining what kind of work I want to make by referencing other published work. Or, when that doesn't work, a smattering of adjectives including <span style:color="deepskyblue">experimental,</span> <span style:color="mediumpurple">immersive,</span> <span style:color="hotpink">experiential,</span> <span style:color="yellowgreen">data-driven,</span> etc.
+            <br/><br/>
+            But really, I think the best way to explain what I want to do is just to show it. For me (right now), it's the bottom right corner here.
+            <br/><br/>
+            For others, it might be somewhere else. So feel free to use this as a guide for where you want your work to exist!
+        </div>
+    <!-- </div> -->
+</div>
+{/if}
+
+<style>
+
+    .g-explanation-container {
+        position: absolute;
+        top: 15%;
+        left: 17.25%;
+        width: 65%;
+        height: 70%;
+        background-color: #ffffffeb;
+        border: solid black 1px;
+        z-index: 65;
+        overflow: hidden;
+        box-sizing: border-box;
+        padding: 0px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        @media (max-width: 600px) {
+            width: 80%;
+            left: 10%;
+            height: 80%;
+            top: 10%;
+        }
+    }
+
+    .g-explanation-container img {
+        display: inline;
+        width: 100%;
+    }
+
+    .g-title {
+        position: sticky;
+        font-weight: normal;
+        font-size: 20px;
+        top: -5px;
+        padding-top: 30px;
+        padding-left: 15px;
+        padding-bottom: 10px;
+        box-sizing: border-box;
+        margin-left: -10px;
+        background-color: white;
+        border-bottom: solid black 1px;
+    }
+
+    .g-scrollable {
+        height: calc(100% - 75px);
+        overflow-y: scroll;
+        overflow-x: hidden;
+        padding: 5px;
+    }
+
+    .g-header {
+        display: inline-block;
+        width: calc(100% + 10px);
+        margin-left: -5px;
+        background-color: black;
+        color: white;
+        padding: 10px;
+    }
+
+    .g-open button {
+        cursor: pointer;
+        background-color: white;
+        background-color: white;
+        box-shadow: none;
+        border: solid black 1px;
+    }
+
+    .g-open button:hover {
+        background-color: aqua;
+    }
+
+    .g-open button:active {
+        background-color: yellow;
+    }
+
+    .g-open {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        color: black;
+        font-size: 11px;
+    }
+
+    .g-explanation-container span {
+        font-weight: bold;
+    }
+
+</style>

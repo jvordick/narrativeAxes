@@ -4,7 +4,9 @@
     import { contourDensity } from 'd3-contour'
     import { geoPath } from 'd3-geo'
     import { mean } from 'd3-array'
-    import { gridState } from '../state.svelte';
+    import { explanationState, gridState } from '../state.svelte';
+    import { visibility } from '../state.svelte';
+
     const {rows} = $props();
 
     let hovered = $state('');
@@ -16,7 +18,7 @@
         }
     }));
 
-    const categoryMap = $derived(rows.map(d => d.category))
+    const categoryMap = $derived(rows.filter(d => d.category != '').map(d => d.category))
 
     const contours = $derived(contourDensity()
         // @ts-ignore
@@ -54,6 +56,8 @@
         (createCategoryMap(category))
     }
 
+    // $inspect()
+
 
 </script>
 
@@ -65,14 +69,6 @@
 
 <div class="g-images-container">
 
-    <!-- <svg class="g-svg-categories" viewBox="0 0 100 100">
-        {#each categoryMap as category}
-            {#each (contoursByCategory(category)) as contour}
-                <path d={geoPath()(contour)} class="g-contour-category"></path>
-            {/each}
-        {/each}
-    </svg> -->
-
     {#each rows as img}
     {@const left = img.left}
     {@const top = img.top}
@@ -82,20 +78,32 @@
         <div 
             class="g-img-container"
             style="left:{left}%; top:{top}%"
-            class:hovered={(hovered) && img.category == (rows.find(d => d.fileName == hovered)?.category)}
-            class:notHovered={(gridState.open == true) || ((hovered) && (rows.find(d => d.fileName == hovered)?.category != img.category))}
-            onmouseover={() => hovered = img.fileName}
+            class:hovered={
+                (visibility.on && img.tags.includes(visibility.category)) ||
+                ((hovered) && (!visibility.on) && img.category == (rows.find(d => d.fileName == hovered)?.category))
+            }
+            class:hoverable={!visibility.on}
+            class:notHovered={
+                (gridState.open == true || explanationState.open == true) ||
+                (visibility.on && !img.tags.includes(visibility.category)) ||
+                ((hovered) && (rows.find(d => d.fileName == hovered)?.category != img.category))
+            }
+            onmouseover={() => !visibility.on ? hovered = img.fileName : hovered = ''}
             onmouseleave={() => hovered = ''}
         >
-        <!-- {#if hovered == img.fileName}
-            <div class="g-hovered-info">
-                {img.title} 
-            </div>
-        {/if} -->
             <img 
                 src={img.fileName} 
                 alt={img.title} 
             />
+            {#if img.title == 'Narrative Axes'}
+                <!-- svelte-ignore a11y_click_events_have_key_events -->
+                <div class="g-click-here" 
+                    onclick={() => {!visibility.on ? explanationState.open = true : null}}
+                    class:selectable={!visibility.on}
+                >
+                    ?
+                </div>
+            {/if}
         </div>
     {/each}
 
@@ -108,10 +116,13 @@
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <div class="g-category-label" 
             style="left:{left}%; top:{top}%" 
-            class:notHovered={gridState.open == true || ((hovered) && (rows.find(d => d.fileName == hovered)?.category != category))}
+            class:notHovered={
+                (visibility.on && !((rows.filter(d => d.category == category).map(d => d.tags.split(',')).flat(Infinity)).includes(visibility.category))) || 
+                (gridState.open == true || explanationState.open == true) || ((hovered) && (rows.find(d => d.fileName == hovered)?.category != category))
+            }
             onmouseover={() => hovered = (rows.find(d => d.category == category)?.fileName)}
             onmouseleave={() => hovered = ''}
-            onclick={() => {gridState.open = !gridState.open; gridState.category = category}}
+            onclick={() => {gridState.open = !gridState.open; gridState.category = category; visibility.on = false; visibility.category = ''}}
         >
             {category}
         </div>
@@ -131,7 +142,7 @@
 
     .g-img-container {
         position: absolute;
-        width: 190px;
+        width: 150px;
         height: auto;
         transform: translate(-50%, -50%);
         /* transition: filter 0.5s ease; */
@@ -154,7 +165,7 @@
         filter: brightness(1);
     }
 
-    .g-img-container:hover {
+    .g-img-container.hoverable:hover {
         transform: scale(1.6) translate(-30%, -30%);
         z-index: 55;
     }
@@ -245,6 +256,29 @@
     .g-category-label:active {
         background-color: yellow;
         border: solid black 2px;
+    }
+
+    .g-click-here {
+        position: absolute;
+        left: 0;
+        top: 0;
+        background-color: #0000008a;
+        width: 100%;
+        height: calc(100% - 6px);
+        border: solid rgb(158, 158, 8) 2px;
+        box-sizing: border-box;
+        color: white;
+        font-size: 28px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        text-align: center;
+        display: flex;
+        align-items: center; 
+        justify-content: center;
+        user-select: none;
+    }
+
+    .g-click-here.selectable {
+        cursor: pointer;
     }
 
 </style>

@@ -6,18 +6,27 @@
         narrative: 'works driven by the author—often in a linear fashion—with a clear beginning, middle, and end',
         informative: 'works where the primary goal is communicating a clear thread of information, aided by multimedia elements',
     }
+
+    const deselect = () => {
+        if (visibility.on) {
+            visibility.on = false;
+            visibility.category = ''
+        }
+    }
+
 </script>
 
     <div class="g-green"></div>
     <div class="g-yellow"></div>
     <div class="g-pink"></div>
-    <div class="g-blue"></div>
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div class="g-blue" onclick={() => {deselect(); console.log('click')}}></div>
     <div class="g-center"></div>
 
     {#each Array(500) as _, i}
         <div class="g-vertical-line" style="left:calc(5px + {i * 5}px)"></div>
         <div class="g-horizontal-line" style="top:calc(5px + {i * 5}px)"></div>
-
     {/each}
 
     <div class="g-middle top">discoverable <br/><span>{explanations.discoverable}</span></div> 
@@ -27,6 +36,7 @@
 
     <div class="g-credit">created by<br/>jillian vordick</div>
     <div class="g-interaction-text">click on a category to explore selected works</div>
+
 
 <style>
 
