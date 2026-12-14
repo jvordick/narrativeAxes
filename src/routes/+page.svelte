@@ -78,6 +78,7 @@
         height: 100%;
         width: 100%;
         overflow: hidden;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     }
 
     .g-map-container {
@@ -105,7 +106,6 @@
         color: white;
         font-size: 13px;
         padding-left: 5px; padding-right: 5px; padding-top: 1px; padding-bottom: 1px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         border-radius: 0.75em;
         margin-left: 3px;
         border: solid black 1px;

@@ -33,7 +33,6 @@
 
     .g-middle {
         position: absolute;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         font-size: 18px;
         line-height: 1;
         color: white;
@@ -59,7 +58,6 @@
         bottom: 5px; 
         left: 5px; 
         color: rgba(255, 255, 255, 0.586);
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; 
         font-size: 11px;
     }
 
@@ -67,7 +65,6 @@
         position: absolute;
         top: 5px;
         left: 5px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         color: rgba(255, 255, 255, 0.586);
         font-size: 11px;
         width: 130px;

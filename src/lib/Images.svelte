@@ -100,8 +100,8 @@
                 <div class="g-click-here" 
                     onclick={() => {!visibility.on ? explanationState.open = true : null}}
                     class:selectable={!visibility.on}
-                >
-                    ?
+                > 
+                ?
                 </div>
             {/if}
         </div>
@@ -145,19 +145,17 @@
         width: 150px;
         height: auto;
         transform: translate(-50%, -50%);
-        /* transition: filter 0.5s ease; */
     }
 
     .g-img-container img {
         width: 100%;
         height: auto;
-        /* cursor: ; */
         border: solid rgb(158, 158, 8) 2px;
         box-sizing: border-box;
-        /* filter: brightness(0.9); */
-        @media (max-width: 600px) {
+        display: block;
+        /* @media (max-width: 600px) {
             width: 110px;
-        }
+        } */
     }
 
     .g-img-container.hovered {
@@ -175,21 +173,6 @@
         mix-blend-mode: screen;
     }
 
-    /* .g-hovered-info {
-        position: absolute;
-        width: 100%;
-        left: 0px;
-        top: 0px;
-        padding: 3px;
-        box-sizing: border-box;
-        background-color: rgb(158, 158, 8);
-        transform: translate(0%, -100%);
-        border: solid rgb(158, 158, 8) 2px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-        font-size: 13px;
-        cursor: pointer;
-    } */
-
     .g-svg {
         position: absolute;
         left: 0;
@@ -197,14 +180,6 @@
         width: 100%;
         height: 100%;
     }
-
-    /* .g-svg-categories {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-    } */
 
     .g-contour {
         stroke-linecap: round;
@@ -215,18 +190,9 @@
         mix-blend-mode: multiply;
     }
 
-    /* .g-contour-category {
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke: #dddddd07;
-        stroke-width: 0.5; 
-        fill: none;
-    } */
-
     .g-category-label {
         position: absolute;
         transform: translate(-50%, -50%);
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         color: black;
         font-size: 15px;
         cursor: pointer;
@@ -237,7 +203,6 @@
         border: solid black 1px;
         z-index: 55;
         opacity: 1;
-        /* transition: opacity 0.2s ease; */
         @media (max-width: 600px) {
             font-size: 13px;
             padding: 3px 5px 3px 5px;
@@ -260,21 +225,18 @@
 
     .g-click-here {
         position: absolute;
-        left: 0;
-        top: 0;
-        background-color: #0000008a;
-        width: 100%;
-        height: calc(100% - 6px);
-        border: solid rgb(158, 158, 8) 2px;
-        box-sizing: border-box;
+        inset: 0;
+        background-color: #00000083;
+        overflow: hidden;
         color: white;
         font-size: 28px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         text-align: center;
         display: flex;
         align-items: center; 
         justify-content: center;
         user-select: none;
+        border: solid rgb(158, 158, 8) 2px;
+        box-sizing: border-box;
     }
 
     .g-click-here.selectable {

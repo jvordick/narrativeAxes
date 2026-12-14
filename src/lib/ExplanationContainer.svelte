@@ -6,7 +6,7 @@
 
 </script>
 
-{#if explanationState.open}
+{#if explanationState.open == true}
 <div class="g-explanation-container" transition:fly={{duration: 1000, y:1000, x:0, opacity: 1}}>
     <!-- <div class="g-explanation-text"> -->
         <div class="g-title" bind:clientHeight={topperHeight}>
@@ -59,7 +59,6 @@
         overflow: hidden;
         box-sizing: border-box;
         padding: 0px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         @media (max-width: 600px) {
             width: 80%;
             left: 10%;
@@ -123,7 +122,6 @@
         position: absolute;
         top: 5px;
         right: 5px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         color: black;
         font-size: 11px;
     }
