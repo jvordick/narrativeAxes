@@ -26,7 +26,7 @@
     <div class="g-middle bottom">narrative <br/><span>{explanations.narrative}</span></div>
 
     <div class="g-credit">created by<br/>jillian vordick</div>
-    <div class="g-interaction-text">click on a category to explore selected works. hover over an image to learn more.</div>
+    <div class="g-interaction-text">click on a category to explore selected works</div>
 
 <style>
 
