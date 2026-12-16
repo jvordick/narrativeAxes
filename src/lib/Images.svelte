@@ -180,13 +180,9 @@
     .g-img-container img {
         width: 100%;
         height: auto;
-        /* border: solid rgb(158, 158, 8) 2px; */
         box-sizing: border-box;
         box-shadow: 0px 0px 2px black;
         display: block;
-        /* @media (max-width: 600px) {
-            width: 110px;
-        } */
     }
 
     .g-img-container.hovered {
