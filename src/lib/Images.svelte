@@ -82,7 +82,7 @@
 
     });
 
-    $inspect(loaded)
+    // $inspect(loaded)
 
 
 </script>
@@ -133,28 +133,30 @@
                 {/if}
             </div>
         {/each}
-    {/if}
+    
 
-    {#each categoryMap as category}
-    {@const left = centerPoint(category)[0]}
-    {@const top = centerPoint(category)[1]}
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <!-- svelte-ignore a11y_mouse_events_have_key_events -->
-        <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-        <!-- svelte-ignore a11y_click_events_have_key_events -->
-        <div class="g-category-label" 
-            style="left:{left}%; top:{top}%" 
-            class:notHovered={
-                (visibility.on && !((rows.filter(d => d.category == category).map(d => d.tags.split(',')).flat(Infinity)).includes(visibility.category))) || 
-                (gridState.open == true || explanationState.open == true) || ((hovered) && (rows.find(d => d.fileName == hovered)?.category != category))
-            }
-            onmouseover={() => hovered = (rows.find(d => d.category == category)?.fileName)}
-            onmouseleave={() => hovered = ''}
-            onclick={() => {gridState.open = !gridState.open; gridState.category = category; visibility.on = false; visibility.category = ''}}
-        >
-            {category}
-        </div>
-    {/each}
+        {#each categoryMap as category}
+        {@const left = centerPoint(category)[0]}
+        {@const top = centerPoint(category)[1]}
+            <!-- svelte-ignore a11y_no_static_element_interactions -->
+            <!-- svelte-ignore a11y_mouse_events_have_key_events -->
+            <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+            <!-- svelte-ignore a11y_click_events_have_key_events -->
+            <div class="g-category-label" 
+                style="left:{left}%; top:{top}%" 
+                class:notHovered={
+                    (visibility.on && !((rows.filter(d => d.category == category).map(d => d.tags.split(',')).flat(Infinity)).includes(visibility.category))) || 
+                    (gridState.open == true || explanationState.open == true) || ((hovered) && (rows.find(d => d.fileName == hovered)?.category != category))
+                }
+                onmouseover={() => hovered = (rows.find(d => d.category == category)?.fileName)}
+                onmouseleave={() => hovered = ''}
+                onclick={() => {gridState.open = !gridState.open; gridState.category = category; visibility.on = false; visibility.category = ''}}
+            >
+                {category}
+            </div>
+        {/each}
+
+    {/if}
 
 </div>
 
@@ -178,8 +180,9 @@
     .g-img-container img {
         width: 100%;
         height: auto;
-        border: solid rgb(158, 158, 8) 2px;
+        /* border: solid rgb(158, 158, 8) 2px; */
         box-sizing: border-box;
+        box-shadow: 0px 0px 2px black;
         display: block;
         /* @media (max-width: 600px) {
             width: 110px;
@@ -263,7 +266,7 @@
         align-items: center; 
         justify-content: center;
         user-select: none;
-        border: solid rgb(158, 158, 8) 2px;
+        /* border: solid rgb(158, 158, 8) 2px; */
         box-sizing: border-box;
     }
 

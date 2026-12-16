@@ -40,12 +40,14 @@
                             <a href="{img.link}">{img.title}</a>
                             <br/>
                             <div class="g-subtitle">
-                                <span class="g-credit-text">{img.publication} | {img.date}</span>
-                                {#each img.tags.split(',') as tag}
-                                    {#if tag != ''}
-                                        <span class="g-tag" style="background-color:{map[tag.replaceAll(' ', '')] ?? '#ccc'}">{tag}</span>
-                                    {/if}
-                                {/each}
+                                <span class="g-credit-text">{img.publication} {#if img.publication}|{/if} {img.date} | {img.creditLine} {img.graphics}</span>
+                                <div class="g-tag-group">
+                                    {#each img.tags.split(',') as tag}
+                                        {#if tag != ''}
+                                            <span class="g-tag" style="background-color:{map[tag.replaceAll(' ', '')] ?? '#ccc'}">{tag}</span>
+                                        {/if}
+                                    {/each}
+                                </div>
                             </div>
                         </div>
                     {/each}
@@ -162,10 +164,15 @@
         white-space: nowrap;
     }
 
+    .g-tag-group {
+        margin-top: 8px;
+        white-space: nowrap;
+    }
+
     .g-subtitle {
-        margin-top: 5px;
+        margin-top: 3px;
         margin-bottom: 5px;
-        line-height: 1.5;
+        line-height: 1.1;
     }
 
 </style>
