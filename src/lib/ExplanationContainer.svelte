@@ -21,7 +21,9 @@
             <div class="g-header">On archiving</div>
             <div class="g-archiving">
                 <div>
-                    <img src="images/territoryMapfull.png" alt="My original map."/>
+                    <img src="images/territoryMapfull.webp" srcset="images/territoryMapfull.webp 900w, imagesMobile/territoryMapfull.webp 600w" 
+                        sizes="(max-width: 800px) 320px, 400px"alt="My original map."
+                    />
                 </div>
                 <div> 
                     I used to keep a list in my notes app of projects that inspired me. The list has also lived in a sticky note on my computer and in various google docs, but never somewhere that I could systematically add to. 
@@ -65,8 +67,9 @@
         box-sizing: border-box;
         padding: 0px;
         @media (max-width: 600px) {
-            width: 80%;
-            left: 10%;
+            width: 340px;
+            left: calc((100% - 340px) / 2);
+            /* transform: translate(-50%); */
             height: 80%;
             top: 10%;
         }
@@ -77,7 +80,7 @@
         float: right;
         width: 400px;
         margin-left: 20px;
-        @media (max-width: 600px) { float: none; width: 100%; margin-bottom: 5px;}
+        @media (max-width: 800px) { float: none; width: 320px; margin-bottom: 5px; margin-left: 3px;}
         /* box-sizing: border-box; */
     }
 
