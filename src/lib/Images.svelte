@@ -82,7 +82,6 @@
 
     });
 
-    // $inspect(categoryMap)
 
 
 </script>
