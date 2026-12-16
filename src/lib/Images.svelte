@@ -244,13 +244,13 @@
     }
 
     .g-category-label:hover {
-        background-color: aqua;
-        border: solid black 2px;
+        background-color: #eaeaeabc;
+        /* border: solid black 2px; */
     }
 
     .g-category-label:active {
-        background-color: yellow;
-        border: solid black 2px;
+        background-color: white;
+        /* border: solid black 2px; */
     }
 
     .g-click-here {
@@ -280,14 +280,14 @@
    @keyframes pulse-glow {
     0% {
         box-shadow: 
-        0 0 2px #aaff00,
-        0 0 15px rgba(146, 219, 0, 0.6);
+        0 0 2px black,
+        0 0 15px rgba(0, 0, 0, 0.6);
     }
     100% {
         box-shadow: 
-        0 0 10px #aaff00,
-        0 0 25px #aaff00,
-        0 0 50px rgba(146, 219, 0, 0.6);
+        0 0 2px black,
+        0 0 15px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(170, 255, 0, 0.905);
     }
     }
 

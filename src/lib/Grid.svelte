@@ -103,11 +103,11 @@
     }
 
     .g-button:hover {
-        background-color: aqua;
+        background-color: #eaeaeabc;
     }
 
     .g-button:active {
-        background-color: yellow;
+        background-color: white;
     }
 
     .g-description {

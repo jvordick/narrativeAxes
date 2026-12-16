@@ -81,10 +81,6 @@
         /* box-sizing: border-box; */
     }
 
-    .g-archiving {
-        /* padding-top: 5px; */
-    }
-
     /* .g-archiving div {
         vertical-align: middle;
     } */
@@ -129,11 +125,11 @@
     }
 
     .g-open button:hover {
-        background-color: aqua;
+        background-color: #eaeaeabc;
     }
 
     .g-open button:active {
-        background-color: yellow;
+        background-color: white;
     }
 
     .g-open {
