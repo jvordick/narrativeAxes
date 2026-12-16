@@ -148,6 +148,7 @@
                     (visibility.on && !((rows.filter(d => d.category == category).map(d => d.tags.split(',')).flat(Infinity)).includes(visibility.category))) || 
                     (gridState.open == true || explanationState.open == true) || ((hovered) && (rows.find(d => d.fileName == hovered)?.category != category))
                 }
+                class:selectable={((hovered) && (rows.find(d => d.fileName == hovered)?.category == category))}
                 onmouseover={() => hovered = (rows.find(d => d.category == category)?.fileName)}
                 onmouseleave={() => hovered = ''}
                 onclick={() => {gridState.open = !gridState.open; gridState.category = category; visibility.on = false; visibility.category = ''}}
@@ -272,40 +273,23 @@
         cursor: pointer;
     }
 
-    /* .g-category-label.instructions {
-        box-shadow: 0px 0px 5px aqua;
-    } */
-
-    /* .g-instruction.click {
-        font-size: 15px;
-        position: absolute;
-        width: 160px;
-        transform: translate(-50%, 0px);
+    .g-category-label.selectable {
+            animation: pulse-glow 2s infinite alternate ease-in-out;
     }
 
-    .g-instruction.click::after {
-        content: '';
-        position: absolute;
-        left: 50%;
-        height: 96px;
-        top: calc(100% + 5px);
-        border-left: solid black 1px;
+   @keyframes pulse-glow {
+    0% {
+        box-shadow: 
+        0 0 2px #aaff00,
+        0 0 15px rgba(146, 219, 0, 0.6);
+    }
+    100% {
+        box-shadow: 
+        0 0 10px #aaff00,
+        0 0 25px #aaff00,
+        0 0 50px rgba(146, 219, 0, 0.6);
+    }
     }
 
-    .g-instruction.tags {
-        transform: translate(-100px, 0);
-        width: 200px;
-        font-size: 15px;
-        position: absolute;
-    }
-
-    .g-instruction.tags::after {
-        content: '';
-        position: absolute;
-        left: calc(100% + 3px);
-        width: 75px;
-        top: 13px;
-        border-bottom: solid black 1px;
-    } */
 
 </style>
