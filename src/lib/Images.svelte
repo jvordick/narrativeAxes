@@ -6,6 +6,7 @@
     import { mean } from 'd3-array'
     import { explanationState, gridState } from '../state.svelte';
     import { visibility } from '../state.svelte';
+	import { onMount } from 'svelte';
 
     const {rows} = $props();
 
@@ -56,7 +57,32 @@
         (createCategoryMap(category))
     }
 
-    // $inspect()
+    let loaded = $state(false);
+    let container = $state();
+    function waitForImages() {
+        const images = Array.from(container.querySelectorAll('img'));
+
+        const imagePromises = images.map((img) => {
+            if (img.complete) {
+                return Promise.resolve();
+            }
+
+            return new Promise((resolve) => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true }); 
+            });
+        });
+
+        return Promise.all(imagePromises);
+    }
+
+    onMount(async() => {
+        await waitForImages();
+        loaded = true;
+
+    });
+
+    $inspect(loaded)
 
 
 </script>
@@ -67,45 +93,47 @@
     {/each}
 </svg>
 
-<div class="g-images-container">
+<div class="g-images-container" bind:this={container}>
 
-    {#each rows as img}
-    {@const left = img.left}
-    {@const top = img.top}
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <!-- svelte-ignore a11y_mouse_events_have_key_events -->
-        <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-        <div 
-            class="g-img-container"
-            style="left:{left}%; top:{top}%"
-            class:hovered={
-                (visibility.on && img.tags.includes(visibility.category)) ||
-                ((hovered) && (!visibility.on) && img.category == (rows.find(d => d.fileName == hovered)?.category))
-            }
-            class:hoverable={!visibility.on}
-            class:notHovered={
-                (gridState.open == true || explanationState.open == true) ||
-                (visibility.on && !img.tags.includes(visibility.category)) ||
-                ((hovered) && (rows.find(d => d.fileName == hovered)?.category != img.category))
-            }
-            onmouseover={() => !visibility.on ? hovered = img.fileName : hovered = ''}
-            onmouseleave={() => hovered = ''}
-        >
-            <img 
-                src={img.fileName} 
-                alt={img.title} 
-            />
-            {#if img.title == 'Narrative Axes'}
-                <!-- svelte-ignore a11y_click_events_have_key_events -->
-                <div class="g-click-here" 
-                    onclick={() => {!visibility.on ? explanationState.open = true : null}}
-                    class:selectable={!visibility.on}
-                > 
-                ?
-                </div>
-            {/if}
-        </div>
-    {/each}
+    {#if loaded}
+        {#each rows as img}
+        {@const left = img.left}
+        {@const top = img.top}
+            <!-- svelte-ignore a11y_no_static_element_interactions -->
+            <!-- svelte-ignore a11y_mouse_events_have_key_events -->
+            <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+            <div 
+                class="g-img-container"
+                style="left:{left}%; top:{top}%"
+                class:hovered={
+                    (visibility.on && img.tags.includes(visibility.category)) ||
+                    ((hovered) && (!visibility.on) && img.category == (rows.find(d => d.fileName == hovered)?.category))
+                }
+                class:hoverable={!visibility.on}
+                class:notHovered={
+                    (gridState.open == true || explanationState.open == true) ||
+                    (visibility.on && !img.tags.includes(visibility.category)) ||
+                    ((hovered) && (rows.find(d => d.fileName == hovered)?.category != img.category))
+                }
+                onmouseover={() => !visibility.on ? hovered = img.fileName : hovered = ''}
+                onmouseleave={() => hovered = ''}
+            >
+                <img 
+                    src={img.fileName} 
+                    alt={img.title} 
+                />
+                {#if img.title == 'Narrative Axes'}
+                    <!-- svelte-ignore a11y_click_events_have_key_events -->
+                    <div class="g-click-here" 
+                        onclick={() => {!visibility.on ? explanationState.open = true : null}}
+                        class:selectable={!visibility.on}
+                    > 
+                    ?
+                    </div>
+                {/if}
+            </div>
+        {/each}
+    {/if}
 
     {#each categoryMap as category}
     {@const left = centerPoint(category)[0]}
