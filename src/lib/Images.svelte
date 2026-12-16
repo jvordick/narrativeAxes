@@ -118,7 +118,9 @@
                 onmouseleave={() => hovered = ''}
             >
                 <img 
-                    src={img.fileName} 
+                    src={img.fileName}
+                    srcset="{img.fileName} 900w, {img.fileName.replace('images/', 'imagesMobile/')} 600w" 
+                    sizes="(max-width: 600px) 100px, 150px"
                     alt={img.title} 
                 />
                 {#if img.title == 'Narrative Axes'}
@@ -177,6 +179,9 @@
         width: 150px;
         height: auto;
         transform: translate(-50%, -50%);
+        @media (max-width: 600px) {
+            width: 100px;
+        }
     }
 
     .g-img-container img {
