@@ -68,6 +68,9 @@
         color: rgba(255, 255, 255, 0.586);
         font-size: 13px;
         width: 130px;
+        @media (max-width: 600px) {
+            width: 90px;
+        }
     }
 
     .g-vertical-line {

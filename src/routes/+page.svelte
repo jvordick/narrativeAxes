@@ -101,6 +101,11 @@
         justify-content: flex-end;
         flex-wrap: wrap;
         gap: 5px;
+        @media (max-width: 600px) {
+            gap: 2px;
+            top: 5px;
+            width: 90px;
+        }
     }
 
     .g-tag-menu {
@@ -113,6 +118,10 @@
         white-space: nowrap;
         width: min-content;
         user-select: none;
+        @media (max-width: 600px) {
+            font-size: 11px;
+            margin-left: 0px;
+        }
     }
 
     .g-tag-menu:not(:has(.selectable)) {
