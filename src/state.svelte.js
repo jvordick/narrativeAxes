@@ -11,3 +11,7 @@ export const visibility = $state({
 export const explanationState = $state({
 	open: false
 });
+
+export const instructions = $state({
+	open: true
+})

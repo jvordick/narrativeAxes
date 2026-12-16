@@ -19,7 +19,7 @@
         }
     }));
 
-    const categoryMap = $derived(rows.filter(d => d.category != '').map(d => d.category))
+    const categoryMap = $derived(new Set(rows.filter(d => d.category != '').map(d => d.category)))
 
     const contours = $derived(contourDensity()
         // @ts-ignore
@@ -82,7 +82,7 @@
 
     });
 
-    // $inspect(loaded)
+    // $inspect(categoryMap)
 
 
 </script>
@@ -115,7 +115,7 @@
                     (visibility.on && !img.tags.includes(visibility.category)) ||
                     ((hovered) && (rows.find(d => d.fileName == hovered)?.category != img.category))
                 }
-                onmouseover={() => !visibility.on ? hovered = img.fileName : hovered = ''}
+                onmouseover={() => (!visibility.on) ? hovered = img.fileName : hovered = ''}
                 onmouseleave={() => hovered = ''}
             >
                 <img 
@@ -155,6 +155,8 @@
                 {category}
             </div>
         {/each}
+        <!-- <div class="g-instruction tags" style="right:{0}%; top:-7%" >click on a feature tag to see all related pieces</div>
+        <div class="g-instruction click" style="left:{centerPoint('dashboard')[0]}%; top:-7%" >click on a category to explore selected works</div> -->
 
     {/if}
 
@@ -269,5 +271,41 @@
     .g-click-here.selectable {
         cursor: pointer;
     }
+
+    /* .g-category-label.instructions {
+        box-shadow: 0px 0px 5px aqua;
+    } */
+
+    /* .g-instruction.click {
+        font-size: 15px;
+        position: absolute;
+        width: 160px;
+        transform: translate(-50%, 0px);
+    }
+
+    .g-instruction.click::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        height: 96px;
+        top: calc(100% + 5px);
+        border-left: solid black 1px;
+    }
+
+    .g-instruction.tags {
+        transform: translate(-100px, 0);
+        width: 200px;
+        font-size: 15px;
+        position: absolute;
+    }
+
+    .g-instruction.tags::after {
+        content: '';
+        position: absolute;
+        left: calc(100% + 3px);
+        width: 75px;
+        top: 13px;
+        border-bottom: solid black 1px;
+    } */
 
 </style>

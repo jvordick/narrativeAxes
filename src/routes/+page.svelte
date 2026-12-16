@@ -64,6 +64,7 @@
                 {tag}
             </div>
         {/each}
+        <span>{#if !visibility.on}filter by features{:else}click anywhere to remove the filter{/if}</span>
     </div>
 
 </div>
@@ -136,6 +137,12 @@
 
     .g-tag-menu.notSelected {
         filter: brightness(0.5) opacity(0.5);
+    }
+
+    .g-tags span {
+        text-align: right;
+        color: rgba(255, 255, 255, 0.586);
+        font-size: 13px;
     }
 
 </style>

@@ -58,7 +58,7 @@
         bottom: 5px; 
         left: 5px; 
         color: rgba(255, 255, 255, 0.586);
-        font-size: 11px;
+        font-size: 13px;
     }
 
     .g-interaction-text {
@@ -66,7 +66,7 @@
         top: 5px;
         left: 5px;
         color: rgba(255, 255, 255, 0.586);
-        font-size: 11px;
+        font-size: 13px;
         width: 130px;
     }
 
