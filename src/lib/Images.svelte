@@ -157,9 +157,7 @@
                 {category}
             </div>
         {/each}
-        <!-- <div class="g-instruction tags" style="right:{0}%; top:-7%" >click on a feature tag to see all related pieces</div>
-        <div class="g-instruction click" style="left:{centerPoint('dashboard')[0]}%; top:-7%" >click on a category to explore selected works</div> -->
-
+        
     {/if}
 
 </div>
@@ -249,12 +247,10 @@
 
     .g-category-label:hover {
         background-color: #eaeaeabc;
-        /* border: solid black 2px; */
     }
 
     .g-category-label:active {
         background-color: white;
-        /* border: solid black 2px; */
     }
 
     .g-click-here {
@@ -269,7 +265,6 @@
         align-items: center; 
         justify-content: center;
         user-select: none;
-        /* border: solid rgb(158, 158, 8) 2px; */
         box-sizing: border-box;
     }
 
